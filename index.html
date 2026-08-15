@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TODAY CHALLENGE</title>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    min-height: 100vh;
+
+    color: white;
+
+    padding: 20px;
+
+    background:
+        radial-gradient(
+            circle at 20% 10%,
+            #3c2c78 0%,
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 80% 20%,
+            #19386e 0%,
+            transparent 30%
+        ),
+
+        #080912;
+}
+
+
+.container {
+
+    max-width: 750px;
+
+    margin: auto;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+
+    text-align: center;
+
+    padding:
+        25px
+        0
+        30px;
+
+}
+
+
+.logo {
+
+    color: #9c7cff;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 12px;
+
+}
+
+
+h1 {
+
+    font-size:
+        clamp(
+            45px,
+            11vw,
+            80px
+        );
+
+    line-height: .9;
+
+    letter-spacing: -4px;
+
+}
+
+
+.subtitle {
+
+    color: #aaaabd;
+
+    margin-top: 16px;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            1fr
+        );
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.stat {
+
+    background: #191928;
+
+    border:
+        1px solid
+        #34344c;
+
+    border-radius: 18px;
+
+    padding: 16px;
+
+    text-align: center;
+
+}
+
+
+.stat-number {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+}
+
+
+.stat-label {
+
+    color: #85859d;
+
+    font-size: 11px;
+
+    margin-top: 5px;
+
+}
+
+
+/* =========================
+   CHALLENGE CARD
+========================= */
+
+.challenge-card {
+
+    background: #191928;
+
+    border:
+        1px solid
+        #393951;
+
+    border-radius: 30px;
+
+    padding:
+        35px
+        22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 80px
+        rgba(
+            0,
+            0,
+            0,
+            .45
+        );
+
+}
+
+
+.random {
+
+    display: inline-block;
+
+    background: #292941;
+
+    color: #aaa0ff;
+
+    padding:
+        8px
+        15px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+}
+
+
+.icon {
+
+    font-size: 80px;
+
+    margin:
+        25px
+        0
+        18px;
+
+}
+
+
+.challenge {
+
+    font-size:
+        clamp(
+            25px,
+            6vw,
+            43px
+        );
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+}
+
+
+.difficulty {
+
+    margin-top: 18px;
+
+    color: #aaaabd;
+
+}
+
+
+.easy {
+
+    color: #5be88a;
+
+}
+
+
+.medium {
+
+    color: #ffd45a;
+
+}
+
+
+.hard {
+
+    color: #ff6b6b;
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+
+    font-family: inherit;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.main-button {
+
+    width: 100%;
+
+    border: none;
+
+    margin-top: 30px;
+
+    padding: 17px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7655ff,
+            #a855f7
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+}
+
+
+.main-button:hover {
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.another-button {
+
+    width: 100%;
+
+    border:
+        1px solid
+        #3b3b55;
+
+    margin-top: 10px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: #292940;
+
+    color: white;
+
+    font-size: 15px;
+
+}
+
+
+.message {
+
+    min-height: 25px;
+
+    margin-top: 18px;
+
+    color: #72f39b;
+
+    font-weight: bold;
+
+}
+
+
+.counter {
+
+    margin-top: 20px;
+
+    color: #8f8fa6;
+
+    font-size: 13px;
+
+}
+
+
+.counter strong {
+
+    color: white;
+
+}
+
+
+/* =========================
+   PRO
+========================= */
+
+.pro {
+
+    margin-top: 18px;
+
+    padding: 25px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid
+        #7655ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #21184a,
+            #18162b
+        );
+
+}
+
+
+.pro h2 {
+
+    font-size: 24px;
+
+}
+
+
+.price {
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #a995ff;
+
+    margin:
+        8px
+        0
+        15px;
+
+}
+
+
+.pro p {
+
+    color: #b8b8cc;
+
+    line-height: 1.8;
+
+}
+
+
+.pro-button {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #8b68ff;
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            .85
+        );
+
+    padding: 20px;
+
+    z-index: 1000;
+
+}
+
+
+.popup-box {
+
+    max-width: 450px;
+
+    width: 100%;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #191928;
+
+    border:
+        1px solid
+        #41415d;
+
+    border-radius: 25px;
+
+    padding: 30px;
+
+    text-align: center;
+
+}
+
+
+.popup-box h2 {
+
+    font-size: 28px;
+
+}
+
+
+.popup-box p {
+
+    color: #aaaabd;
+
+    line-height: 1.6;
+
+    margin:
+        15px
+        0;
+
+}
+
+
+.qr-image {
+
+    width: 280px;
+
+    max-width: 100%;
+
+    display: block;
+
+    margin:
+        15px
+        auto;
+
+    border-radius: 15px;
+
+}
+
+
+.close {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #292940;
+
+    color: white;
+
+    margin-top: 10px;
+
+}
+
+
+.code-input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid
+        #444;
+
+    background: #10101c;
+
+    color: white;
+
+    margin-top: 10px;
+
+    font-size: 16px;
+
+    text-align: center;
+
+}
+
+
+.code-message {
+
+    min-height: 25px;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    text-align: center;
+
+    color: #62627a;
+
+    font-size: 12px;
+
+    padding: 30px 0;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    body {
+
+        padding: 12px;
+
+    }
+
+
+    .stats {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .challenge-card {
+
+        padding:
+            28px
+            18px;
+
+    }
+
+
+    h1 {
+
+        letter-spacing:
+            -2px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<header>
+
+<div class="logo">
+
+YOUR DAILY ADVENTURE
+
+</div>
+
+
+<h1>
+
+TODAY<br>
+
+CHALLENGE
+
+</h1>
+
+
+<p class="subtitle">
+
+One challenge. One day. Make it count.
+
+</p>
+
+</header>
+
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<div class="stats">
+
+
+<div class="stat">
+
+<div
+class="stat-number"
+id="remaining">
+
+15
+
+</div>
+
+<div class="stat-label">
+
+🎲 LEFT TODAY
+
+</div>
+
+</div>
+
+
+<div class="stat">
+
+<div
+class="stat-number"
+id="xp">
+
+0
+
+</div>
+
+<div class="stat-label">
+
+⭐ XP
+
+</div>
+
+</div>
+
+
+<div class="stat">
+
+<div
+class="stat-number"
+id="completed">
+
+0
+
+</div>
+
+<div class="stat-label">
+
+🏆 DONE
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     CHALLENGE
+========================= -->
+
+<section class="challenge-card">
+
+
+<div class="random">
+
+🎲 RANDOM CHALLENGE
+
+</div>
+
+
+<div
+class="icon"
+id="icon">
+
+🎯
+
+</div>
+
+
+<div
+class="challenge"
+id="challenge">
+
+Loading...
+
+</div>
+
+
+<div class="difficulty">
+
+Difficulty:
+
+<strong
+id="difficulty">
+
+Easy
+
+</strong>
+
+</div>
+
+
+<button
+class="main-button"
+onclick="completeChallenge()">
+
+✅ I DID IT
+
+</button>
+
+
+<button
+class="another-button"
+onclick="newChallenge()">
+
+🎲 GIVE ME ANOTHER
+
+</button>
+
+
+<div class="counter">
+
+Challenges remaining today:
+
+<strong>
+
+<span id="used">
+
+15
+
+</span>
+
+</strong>
+
+</div>
+
+
+<div
+class="message"
+id="message">
+
+</div>
+
+
+</section>
+
+
+
+<!-- =========================
+     PRO
+========================= -->
+
+<section
+class="pro"
+id="proSection"
+style="display:none;">
+
+
+<h2>
+
+⭐ TODAY CHALLENGE PRO
+
+</h2>
+
+
+<div class="price">
+
+฿29
+
+</div>
+
+
+<p>
+
+✓ Unlimited challenges<br>
+
+✓ More crazy challenges<br>
+
+✓ Friend challenges<br>
+
+✓ Hard challenges<br>
+
+✓ Special challenge packs<br>
+
+✓ More XP
+
+</p>
+
+
+<button
+class="pro-button"
+onclick="openPro()">
+
+🔓 UNLOCK PRO — ฿29
+
+</button>
+
+
+</section>
+
+
+
+<footer>
+
+Make today interesting. 🔥
+
+</footer>
+
+
+</div>
+
+
+
+<!-- =========================
+     PAYMENT POPUP
+========================= -->
+
+<div
+class="popup"
+id="popup">
+
+
+<div class="popup-box">
+
+
+<h2>
+
+⭐ TODAY CHALLENGE PRO
+
+</h2>
+
+
+<p>
+
+Pay <strong>฿29</strong>
+using the QR code below.
+
+</p>
+
+
+<!-- YOUR QR CODE -->
+
+<img
+src="qr.png"
+class="qr-image"
+alt="PromptPay payment QR code"
+>
+
+
+<p>
+
+📱 Scan the QR code with
+your banking app.
+
+<br><br>
+
+After payment, keep your
+payment receipt.
+
+</p>
+
+
+<hr
+style="
+border:0;
+border-top:1px solid #333;
+margin:20px 0;
+">
+
+
+<p>
+
+After you have paid,
+enter your PRO code below.
+
+</p>
+
+
+<input
+type="text"
+id="proCode"
+class="code-input"
+placeholder="Enter PRO code"
+>
+
+
+<button
+class="pro-button"
+onclick="unlockPro()">
+
+🔓 UNLOCK PRO
+
+</button>
+
+
+<p
+id="codeMessage"
+class="code-message">
+
+</p>
+
+
+<button
+class="close"
+onclick="closePro()">
+
+CLOSE
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================
+   CHALLENGE DATABASE
+===================================== */
+
+
+const challenges = [
+
+
+/* FITNESS */
+
+{
+text:
+"Do 20 push-ups. Take breaks whenever you need them.",
+icon:"💪",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Do 30 squats. Take breaks whenever you need them.",
+icon:"🔥",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Stretch your whole body for 5 minutes.",
+icon:"🧘",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Go for a 20-minute walk.",
+icon:"🚶",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Do 20 jumping jacks.",
+icon:"🏃",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Hold a plank for as long as you comfortably can.",
+icon:"💪",
+difficulty:"Medium",
+xp:20
+},
+
+
+/* FUN */
+
+{
+text:
+"Draw something using your non-dominant hand.",
+icon:"🎨",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Make the funniest face you can.",
+icon:"😂",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Make a playlist with 5 songs you've never heard.",
+icon:"🎵",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Dance to your favorite song for one minute.",
+icon:"🕺",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Try to draw a cat without lifting your pen.",
+icon:"🐱",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Create your own secret handshake.",
+icon:"🤝",
+difficulty:"Easy",
+xp:10
+},
+
+
+/* FRIENDS */
+
+{
+text:
+"Make your best friend laugh.",
+icon:"😂",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Send a genuinely nice message to a friend.",
+icon:"💬",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Ask a friend to choose your next song.",
+icon:"🎧",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Play rock-paper-scissors with a friend. Best of 5.",
+icon:"✊",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Take a funny photo with your friend.",
+icon:"📸",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Tell your friend one thing you appreciate about them.",
+icon:"❤️",
+difficulty:"Easy",
+xp:10
+},
+
+
+/* ADVENTURE */
+
+{
+text:
+"Explore a safe place in your neighborhood you've never noticed.",
+icon:"🌎",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Go outside and photograph something interesting.",
+icon:"📸",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Watch the sunset or sunrise.",
+icon:"🌅",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Find something you've never noticed near your home.",
+icon:"🔎",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Go outside for 30 minutes without scrolling social media.",
+icon:"🌳",
+difficulty:"Medium",
+xp:20
+},
+
+
+/* BRAIN */
+
+{
+text:
+"Learn one weird fact and tell someone about it.",
+icon:"🧠",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Write down 3 things you're grateful for.",
+icon:"🌱",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Learn 5 words from another language.",
+icon:"🌍",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Write down one goal you want to achieve this year.",
+icon:"🎯",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Stay away from social media for one hour.",
+icon:"📵",
+difficulty:"Hard",
+xp:30
+},
+
+
+/* RANDOM */
+
+{
+text:
+"Make a paper airplane and see how far it flies.",
+icon:"✈️",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Try eating a snack with your non-dominant hand.",
+icon:"🍪",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Build the tallest tower you can using objects in your room.",
+icon:"🏗️",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Write a tiny story using exactly 20 words.",
+icon:"✍️",
+difficulty:"Medium",
+xp:20
+},
+
+{
+text:
+"Make up a ridiculous superhero name.",
+icon:"🦸",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Try to balance a book on your head for 30 seconds.",
+icon:"📚",
+difficulty:"Easy",
+xp:10
+},
+
+{
+text:
+"Make a 30-second commercial for a random object.",
+icon:"📺",
+difficulty:"Medium",
+xp:20
+}
+
+];
+
+
+
+/* =====================================
+   CURRENT CHALLENGE
+===================================== */
+
+let currentChallenge;
+
+
+
+/* =====================================
+   DATE
+===================================== */
+
+function todayKey() {
+
+    const date = new Date();
+
+    return (
+        date.getFullYear() +
+        "-" +
+        (date.getMonth() + 1) +
+        "-" +
+        date.getDate()
+    );
+
+}
+
+
+
+/* =====================================
+   DAILY RESET
+===================================== */
+
+function resetDaily() {
+
+    const today = todayKey();
+
+    const savedDate =
+        localStorage.getItem("date");
+
+
+    if(savedDate !== today) {
+
+        localStorage.setItem(
+            "date",
+            today
+        );
+
+        localStorage.setItem(
+            "remaining",
+            "15"
+        );
+
+    }
+
+}
+
+
+
+/* =====================================
+   IS PRO?
+===================================== */
+
+function isPro() {
+
+    return (
+        localStorage.getItem(
+            "pro"
+        ) === "true"
+    );
+
+}
+
+
+
+/* =====================================
+   UPDATE STATS
+===================================== */
+
+function updateStats() {
+
+    resetDaily();
+
+
+    let remaining;
+
+
+    if(isPro()) {
+
+        remaining = "∞";
+
+    }
+
+    else {
+
+        remaining =
+            Number(
+                localStorage.getItem(
+                    "remaining"
+                )
+            );
+
+    }
+
+
+    document.getElementById(
+        "remaining"
+    ).textContent =
+        remaining;
+
+
+    document.getElementById(
+        "used"
+    ).textContent =
+        remaining;
+
+
+    document.getElementById(
+        "xp"
+    ).textContent =
+        localStorage.getItem(
+            "xp"
+        ) || 0;
+
+
+    document.getElementById(
+        "completed"
+    ).textContent =
+        localStorage.getItem(
+            "completed"
+        ) || 0;
+
+
+    if(
+        !isPro() &&
+        Number(remaining) <= 0
+    ) {
+
+        document.getElementById(
+            "proSection"
+        ).style.display =
+            "block";
+
+    }
+
+    else {
+
+        document.getElementById(
+            "proSection"
+        ).style.display =
+            "none";
+
+    }
+
+}
+
+
+
+/* =====================================
+   RANDOM CHALLENGE
+===================================== */
+
+function randomChallenge() {
+
+    const randomIndex =
+        Math.floor(
+            Math.random() *
+            challenges.length
+        );
+
+
+    return challenges[
+        randomIndex
+    ];
+
+}
+
+
+
+/* =====================================
+   SHOW CHALLENGE
+===================================== */
+
+function displayChallenge() {
+
+    document.getElementById(
+        "icon"
+    ).textContent =
+        currentChallenge.icon;
+
+
+    document.getElementById(
+        "challenge"
+    ).textContent =
+        currentChallenge.text;
+
+
+    const difficulty =
+        document.getElementById(
+            "difficulty"
+        );
+
+
+    difficulty.textContent =
+        currentChallenge.difficulty;
+
+
+    difficulty.className =
+        currentChallenge
+        .difficulty
+        .toLowerCase();
+
+}
+
+
+
+/* =====================================
+   GIVE ME ANOTHER
+===================================== */
+
+function newChallenge() {
+
+    resetDaily();
+
+
+    if(isPro()) {
+
+        currentChallenge =
+            randomChallenge();
+
+        displayChallenge();
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🎲 New PRO challenge!";
+
+        return;
+
+    }
+
+
+    let remaining =
+        Number(
+            localStorage.getItem(
+                "remaining"
+            ) || 15
+        );
+
+
+    if(remaining <= 0) {
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🔒 You're out of free challenges!";
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    /* USE ONE CHALLENGE */
+
+    remaining--;
+
+
+    localStorage.setItem(
+        "remaining",
+        remaining
+    );
+
+
+    /* GET NEW RANDOM CHALLENGE */
+
+    currentChallenge =
+        randomChallenge();
+
+
+    displayChallenge();
+
+
+    document.getElementById(
+        "message"
+    ).textContent =
+        "🎲 New challenge!";
+
+
+    updateStats();
+
+}
+
+
+
+/* =====================================
+   COMPLETE CHALLENGE
+===================================== */
+
+function completeChallenge() {
+
+    resetDaily();
+
+
+    /* PRO USERS */
+
+    if(isPro()) {
+
+        let xp =
+            Number(
+                localStorage.getItem(
+                    "xp"
+                ) || 0
+            );
+
+
+        xp += currentChallenge.xp;
+
+
+        localStorage.setItem(
+            "xp",
+            xp
+        );
+
+
+        let completed =
+            Number(
+                localStorage.getItem(
+                    "completed"
+                ) || 0
+            );
+
+
+        completed++;
+
+
+        localStorage.setItem(
+            "completed",
+            completed
+        );
+
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🔥 PRO COMPLETE! +" +
+            currentChallenge.xp +
+            " XP";
+
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    let remaining =
+        Number(
+            localStorage.getItem(
+                "remaining"
+            ) || 15
+        );
+
+
+    if(remaining <= 0) {
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🔒 You're out of free challenges!";
+
+        updateStats();
+
+        return;
+
+    }
+
+
+    /* USE ONE */
+
+    remaining--;
+
+
+    localStorage.setItem(
+        "remaining",
+        remaining
+    );
+
+
+    /* XP */
+
+    let xp =
+        Number(
+            localStorage.getItem(
+                "xp"
+            ) || 0
+        );
+
+
+    xp += currentChallenge.xp;
+
+
+    localStorage.setItem(
+        "xp",
+        xp
+    );
+
+
+    /* COMPLETED */
+
+    let completed =
+        Number(
+            localStorage.getItem(
+                "completed"
+            ) || 0
+        );
+
+
+    completed++;
+
+
+    localStorage.setItem(
+        "completed",
+        completed
+    );
+
+
+    if(remaining === 0) {
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🔥 0 LEFT! Unlock PRO for unlimited challenges!";
+
+    }
+
+    else {
+
+        document.getElementById(
+            "message"
+        ).textContent =
+            "🔥 COMPLETE! +" +
+            currentChallenge.xp +
+            " XP";
+
+    }
+
+
+    updateStats();
+
+}
+
+
+
+/* =====================================
+   OPEN PRO
+===================================== */
+
+function openPro() {
+
+    document.getElementById(
+        "popup"
+    ).style.display =
+        "flex";
+
+}
+
+
+
+/* =====================================
+   CLOSE PRO
+===================================== */
+
+function closePro() {
+
+    document.getElementById(
+        "popup"
+    ).style.display =
+        "none";
+
+}
+
+
+
+/* =====================================
+   UNLOCK PRO
+===================================== */
+
+function unlockPro() {
+
+    const code =
+        document.getElementById(
+            "proCode"
+        ).value
+        .trim();
+
+
+    /*
+       TEST PRO CODE
+
+       IMPORTANT:
+       This is ONLY for testing.
+
+       Change it if you want.
+
+       A real payment system should
+       NOT store the payment/unlock
+       secret inside this website.
+    */
+
+    const correctCode =
+        "TODAY29";
+
+
+    if(code === correctCode) {
+
+        localStorage.setItem(
+            "pro",
+            "true"
+        );
+
+
+        document.getElementById(
+            "codeMessage"
+        ).textContent =
+            "🎉 PRO UNLOCKED! Unlimited challenges!";
+
+
+        document.getElementById(
+            "codeMessage"
+        ).style.color =
+            "#72f39b";
+
+
+        document.getElementById(
+            "proSection"
+        ).style.display =
+            "none";
+
+
+        updateStats();
+
+    }
+
+    else {
+
+        document.getElementById(
+            "codeMessage"
+        ).textContent =
+            "❌ Wrong PRO code.";
+
+        document.getElementById(
+            "codeMessage"
+        ).style.color =
+            "#ff6b6b";
+
+    }
+
+}
+
+
+
+/* =====================================
+   START WEBSITE
+===================================== */
+
+resetDaily();
+
+updateStats();
+
+
+/*
+   FIRST CHALLENGE
+
+   This does NOT use a credit.
+*/
+
+currentChallenge =
+    randomChallenge();
+
+displayChallenge();
+
+
+</script>
+
+
+</body>
+
+</html>
